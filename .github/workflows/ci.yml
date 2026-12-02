@@ -16,6 +16,9 @@ on:
 
 jobs:
   build-and-test:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -78,6 +81,8 @@ jobs:
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v4
       if: matrix.python-version == '3.9' && matrix.os == 'ubuntu-24.04'
+      with:
+        use_oidc: ${{ secrets.CODECOV_TOKEN == '' }}
       env:
         CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
