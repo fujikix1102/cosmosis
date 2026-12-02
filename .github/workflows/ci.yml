@@ -69,6 +69,8 @@ jobs:
         python -m pip install --upgrade pip
         # The last Intel macOS PyTorch wheels use the NumPy 1.x interface.
         if [[ "${{ matrix.os }}" == "macos-15-intel" && "${{ matrix.python-version }}" != "3.13" && "${{ matrix.python-version }}" != "3.14" ]]; then
+          export PIP_CONSTRAINT="$RUNNER_TEMP/intel-pytorch-constraints.txt"
+          echo 'numpy<2' > "$PIP_CONSTRAINT"
           pip install 'numpy<2'
         fi
         pip install -vv .
