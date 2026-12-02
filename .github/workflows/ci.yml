@@ -67,6 +67,10 @@ jobs:
     - name: Install python dependencies
       run: |
         python -m pip install --upgrade pip
+        # The last Intel macOS PyTorch wheels use the NumPy 1.x interface.
+        if [[ "${{ matrix.os }}" == "macos-15-intel" && "${{ matrix.python-version }}" != "3.13" && "${{ matrix.python-version }}" != "3.14" ]]; then
+          pip install 'numpy<2'
+        fi
         pip install -vv .
         pip install --no-binary=mpi4py mpi4py astropy pytest pytest-cov getdist derivative numdifftools
         if [[ "${{ matrix.os }}" == "macos-15-intel" && ( "${{ matrix.python-version }}" == "3.13" || "${{ matrix.python-version }}" == "3.14" ) ]]; then
